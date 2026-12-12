@@ -19,17 +19,15 @@ enable one of the built-in backends behind a Cargo feature.
 | `ureq`       | `DavClient::ureq`, a blocking backend with no async runtime.                           |         |
 | `isahc`      | `DavClient::isahc` and `AsyncDavClient::isahc`, libcurl for either sync or async code. |         |
 | `native-tls` | Switches the `reqwest` and `ureq` backends to the platform TLS stack.                  |         |
-| `rustls`     | No-op: `reqwest` and `ureq` already default to rustls (see below).                     |         |
+| `rustls`     | Enables rustls for the reqwest backend.                                                |         |
 | `mock`       | `transport::MockTransport`, for downstream tests.                                      |         |
 | `containers` | Docker-backed integration tests (`tests/containers.rs`); pulls in `mock`.              |         |
 
-`isahc` always builds with its own bundled `default-tls`, unaffected by
-`native-tls` or `rustls`. For `reqwest` and `ureq`, rustls is already the
-default (`reqwest`'s own `default-tls` feature resolves to rustls, and
-`ureq`'s `TlsProvider` defaults to rustls too), so this crate's `rustls`
-feature does nothing; enable `native-tls` to force the native TLS backend
-for both instead. Enabling both `native-tls` and `rustls` together (as
-`--all-features` does) resolves to `native-tls`.
+For HTTPS with `reqwest`, enable `native-tls` for the platform TLS stack or
+`rustls` for rustls. The default `reqwest` transport alone selects no TLS
+backend. The `ureq` transport enables rustls by default. When both TLS
+features are enabled, the built-in `reqwest` and `ureq` constructors select
+native TLS. The `isahc` transport uses libcurl's bundled TLS backend.
 
 ## Choosing a backend
 
@@ -150,7 +148,7 @@ lock token is attached to any subsequent request by cloning the client
 
 ```toml
 [dependencies]
-dav-xml-client = "0.1" # async client, reqwest backend (default)
+dav-xml-client = { git = "https://github.com/b01o/dav-xml.git", features = ["native-tls"] } # async HTTPS
 ```
 
 ```toml

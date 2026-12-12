@@ -64,8 +64,7 @@ that will consume it.
   Cargo feature: `reqwest` (async, `tokio`, default), `ureq` (blocking, no
   runtime), `isahc` (libcurl, sync or async), `native-tls` (forces the
   native TLS backend for `reqwest`/`ureq`; `isahc` always bundles its own
-  `default-tls`), `rustls` (a no-op — `reqwest` and `ureq` already default to
-  rustls), `mock` (`transport::MockTransport` for downstream tests), and
+  `default-tls`), `rustls` (enables rustls for `reqwest`; `ureq` already enables it), `mock` (`transport::MockTransport` for downstream tests), and
   `containers` (Docker-backed integration tests, pulls in `mock`).
   Building with `isahc` — including any `--all-features` build — compiles
   `curl-sys` from source and requires a C toolchain (`cc`, `make`) on the

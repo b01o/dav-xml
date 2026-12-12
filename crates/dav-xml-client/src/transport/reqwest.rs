@@ -16,12 +16,9 @@ use super::{AsyncTransport, TransportError, TransportErrorKind};
 /// and, with the `native-tls` feature enabled, its TLS backend; every other
 /// setting (connection pooling, timeouts, ...) keeps `reqwest`'s defaults.
 ///
-/// `reqwest`'s own `default-tls` feature (which this crate's `reqwest`
-/// feature enables) resolves to rustls, so this client uses rustls unless
-/// the `native-tls` feature is enabled, in which case it forces the
-/// `native-tls` backend instead. This crate's `rustls` feature is a no-op:
-/// `default-tls` already implies it. Enabling both `native-tls` and
-/// `rustls` (as `--all-features` does) resolves to `native-tls`.
+/// Enable `native-tls` or `rustls` for HTTPS. The `reqwest` transport feature
+/// alone selects no TLS backend. When both are enabled, this constructor
+/// selects the platform TLS backend.
 ///
 /// # Errors
 ///
